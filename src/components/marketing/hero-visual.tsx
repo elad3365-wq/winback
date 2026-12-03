@@ -44,7 +44,7 @@ export function HeroVisual() {
           <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
           <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
           <span className="ml-3 rounded-md bg-white px-2 py-0.5 text-[11px] font-medium text-slate-400 ring-1 ring-slate-200">
-            app.winback.io/dashboard
+            WinBack dashboard
           </span>
         </div>
 
