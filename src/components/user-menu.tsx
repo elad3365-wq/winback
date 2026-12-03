@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { signOutAction } from "@/app/(auth)/actions";
+import { SUPPORT_EMAIL, supportMailto } from "@/lib/contact";
 import { switchBusinessAction } from "@/app/(app)/businesses/actions";
 import type { BusinessSummary } from "@/lib/active-business";
 
@@ -140,6 +141,15 @@ export function UserMenu({
             Manage businesses
           </Link>
           <div className="my-1 border-t border-slate-200" />
+          <a
+            href={supportMailto("WinBack help or feedback")}
+            role="menuitem"
+            onClick={() => setOpen(false)}
+            className="block rounded-md px-3 py-2.5 text-sm text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900"
+          >
+            Help &amp; feedback
+            <span className="block truncate text-xs text-slate-400">{SUPPORT_EMAIL}</span>
+          </a>
           <form action={signOutAction}>
             <button
               type="submit"

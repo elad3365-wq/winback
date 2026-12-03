@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { BetaForm } from "@/components/marketing/beta-form";
 import { HeroVisual } from "@/components/marketing/hero-visual";
 import { SiteNav } from "@/components/marketing/site-nav";
+import { SUPPORT_EMAIL, supportMailto } from "@/lib/contact";
 import {
   ArrowRightIcon,
   BuildingIcon,
@@ -303,6 +304,10 @@ function Faq() {
       "Who is behind WinBack?",
       "WinBack is an early-stage product developed to help small service businesses manage customer follow-ups more effectively. Participants can communicate directly with the founder during the pilot.",
     ],
+    [
+      "How do I get help?",
+      `Email ${SUPPORT_EMAIL}. The founder reads every message and replies personally. Inside WinBack, the account menu has a Help & feedback link to the same inbox.`,
+    ],
   ];
 
   return (
@@ -392,6 +397,7 @@ function SiteFooter() {
               <p className="font-semibold text-slate-900">Account</p>
               <ul className="mt-3 space-y-2 text-slate-500">
                 <li><Link href="/login" className="transition-colors hover:text-slate-900">Login</Link></li>
+                <li><a href={supportMailto("Question about WinBack")} className="transition-colors hover:text-slate-900">Contact</a></li>
               </ul>
             </div>
             <div>

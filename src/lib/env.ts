@@ -103,6 +103,13 @@ export async function getSiteUrl(browserOrigin?: string | null) {
     return stripTrailingSlash(browserOrigin);
   }
 
+  // A Vercel Preview talks to its own test database, so its emails must bring
+  // the visitor back to this preview, never to production. Vercel itself sets
+  // the forwarded host, so the request's own origin is trustworthy here.
+  if (process.env.VERCEL_ENV === "preview" && fromRequest !== null) {
+    return stripTrailingSlash(fromRequest);
+  }
+
   // Vercel, in order of preference: the project's stable production domain,
   // then this specific deployment's domain. Both are set by the platform.
   if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
